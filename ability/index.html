@@ -47,7 +47,11 @@ nav{display:flex;gap:4px}nav button{background:none;border:0;border-bottom:3px s
 .pit figure{margin:0;padding:10px;display:flex;flex-direction:column}.pit svg{width:100%;max-width:520px;margin:auto;display:block}.pit figcaption{font-size:13px;color:#c6d8ce;text-align:center}
 @media(max-width:720px){.pit{grid-template-columns:minmax(0,1fr)}.pit>div:first-child{border-right:0;border-bottom:2px solid #3a6a58}.pl{padding:10px 12px}.pl .v b{font-size:50px}}
 .md{display:inline-flex;margin-bottom:10px;border:1px solid #7fa596;border-radius:6px;overflow:hidden}.md button{min-height:44px;padding:0 18px;border:0;background:none;color:#fff;font-weight:700}.md button[aria-pressed=true]{background:#fff;color:#12402f}.six.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags span{background:#fff;color:#12402f;font-weight:700;font-size:14px;padding:4px 12px;border-radius:4px}.tags .ng{background:#0000;color:#ffc9bd;box-shadow:inset 0 0 0 1px #ffc9bd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tm{font-size:14px;color:#cfe0d7;margin-top:12px}.tm:empty,.sd:empty{display:none}.sd{font-size:14px;margin-top:8px}
+.sk{border:0;border-radius:5px;min-height:38px;padding:0 13px;font-weight:700;font-size:15px;color:#fff;display:inline-flex;align-items:center;gap:8px}.cg{background:#e9b93a;color:#2b1f00}.cb{background:#2a6fb3}.cx{background:#bf2f22}.cm{background:#3f7a35}.co{background:#69757a}.cr{background:#fff;color:#14211c}.cr i{font:800 22px/1 var(--num);color:#54635c}.cr .up1{color:#1c63a8}.cr .dn{color:#bf2f22}.vs .cr{box-shadow:inset 0 0 0 1px var(--line)}
+.rkr{display:grid;grid-template-columns:7em repeat(7,minmax(0,1fr));gap:4px;align-items:center;padding:5px 0;font-size:14px;font-weight:700}.rkr button{height:44px;border:1px solid var(--line);border-radius:5px;background:var(--bg);font:800 21px var(--num)}.rkr button[aria-pressed=true]{color:#fff;border-color:#0000;background:#54635c}.rkr .u[aria-pressed=true]{background:#2a6fb3}.rkr .d[aria-pressed=true]{background:#bf2f22}
+.sg{margin-top:18px}.sg h4{margin:0 0 8px;font-size:15px}.sg .chips{margin:0}.chips button.sk{border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;font-weight:500}.chips button.sk[aria-pressed=true]{border-color:#0000;color:#fff;font-weight:700}.chips button.cg[aria-pressed=true]{background:#e9b93a;color:#2b1f00}.chips button.cb[aria-pressed=true]{background:#2a6fb3}.chips button.cx[aria-pressed=true]{background:#bf2f22}.chips button.cm[aria-pressed=true]{background:#3f7a35}.chips button.co[aria-pressed=true]{background:#69757a}
+#sdx{position:sticky;top:0;z-index:2;background:var(--field);color:#fff;font-size:14px;padding:8px 12px;border-radius:6px;margin:10px 0;min-height:40px}#skf{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px;padding:0 10px;margin-top:8px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;padding-block:28px 48px}
 .row{display:grid;grid-template-columns:6.5em 34px 2.2em minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row .r{width:34px;height:34px;font-size:24px}.row b{font:800 22px/1 var(--num)}.row small{grid-column:1/-1;color:var(--sub);font-size:13px}
 .bar{height:10px;background:var(--soft);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%}
@@ -65,7 +69,7 @@ nav{display:flex;gap:4px}nav button{background:none;border:0;border-bottom:3px s
 </style>
 <div class="hero"><div class="w">
 <div class="pick"><button id="pv" aria-label="前の選手">◀</button><select id="sel" aria-label="選手を選ぶ"></select><button id="nx" aria-label="次の選手">▶</button></div>
-<div class="who" id="who"></div><div class="md" id="md" hidden><button data-m="1">投手能力</button><button data-m="0">野手能力</button></div><div class="six" id="six"></div><div class="pit" id="pit" hidden></div><div class="tags" id="tags"></div></div></div>
+<div class="who" id="who"></div><div class="md" id="md" hidden><button data-m="1">投手能力</button><button data-m="0">野手能力</button></div><div class="six" id="six"></div><div class="pit" id="pit" hidden></div><div class="tags" id="tags"></div><p class="sd" id="sd" role="status"></p><p class="tm" id="tm"></p></div></div>
 <div class="w two"><div><div class="blk"><h2>次のランクまで</h2><ul class="next" id="next"></ul></div><div class="blk"><h2>体の能力</h2><div id="body"></div></div></div>
 <div><h2>指導者の評価</h2><p class="sub">測定では出せない能力です。ランクを押し、−＋で1ずつ調整します。</p><details style="font-size:14px;margin-top:6px"><summary style="cursor:pointer;min-height:32px">評価の目安を見る</summary><p id="gl" style="white-space:pre-line"></p></details><p id="st" role="status"></p><div id="edit"></div></div></div>
 </section>
@@ -78,7 +82,7 @@ nav{display:flex;gap:4px}nav button{background:none;border:0;border-bottom:3px s
 #list td select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;padding:0 2px}#list td .r{width:30px;height:30px;font-size:22px;vertical-align:middle}#list td b{font:800 20px/1 var(--num);margin-left:6px}
 @media(max-width:620px){#list td b{display:block;margin:3px 0 0;font-size:17px}#list th button{font-size:13px;letter-spacing:-.1em;white-space:nowrap}#list th:first-child{width:22%}}
 </style>
-<div class="w"><div class="chips" id="lmd" style="margin:20px 0 0"><button data-m="0">野手能力</button><button data-m="1">投手能力</button></div><div class="ctl" style="padding-top:12px"><input id="q" type="search" placeholder="名前で探す" aria-label="名前で探す"><select id="fg" aria-label="学年"><option value="">全学年</option><option value="2">2年</option><option value="1">1年</option></select><select id="fp" aria-label="守備位置"><option value="">全ポジション</option><option>投手</option><option>捕手</option><option>内野</option><option>外野</option></select><div class="chips" style="margin:0"><button id="pe" aria-pressed="false">ポジションをまとめて変更</button></div></div><p class="sub" id="ls" role="status"></p>
+<div class="w"><div class="chips" id="lmd" style="margin:20px 0 0"><button data-m="0">野手能力</button><button data-m="1">投手能力</button></div><div class="ctl" style="padding-top:12px"><input id="q" type="search" placeholder="名前で探す" aria-label="名前で探す"><select id="fg" aria-label="学年"><option value="">全学年</option><option value="2">2年</option><option value="1">1年</option></select><select id="fp" aria-label="守備位置"><option value="">全ポジション</option><option>投手</option><option>捕手</option><option>内野</option><option>外野</option></select><select id="fs" aria-label="特殊能力"></select><div class="chips" style="margin:0"><button id="pe" aria-pressed="false">ポジションをまとめて変更</button></div></div><p class="sub" id="ls" role="status"></p>
 <table><thead><tr id="lh"></tr></thead><tbody id="lb"></tbody></table></div></section>
 
 <section id="vs" hidden>
@@ -153,7 +157,165 @@ const col={S:'#b0103c',A:'#cf3323',B:'#bd5512',C:'#946800',D:'#4f7526',E:'#22757
 const R=v=>`<span class="r r${rk(v)}">${v==null?'−':rk(v)}</span>`,N=v=>v==null?'−':v,bar=v=>`<div class="bar"><i style="width:${v||0}%;background:${col[rk(v)]}"></i></div>`;
 const AB=[['meet','ミート'],['pow','パワー'],['run','走力'],['arm','肩力'],['def','守備力'],['cat','捕球']],EX=[['jmp','瞬発力'],['str','筋力']],PI=[['ctl','コントロール'],['sta','スタミナ']];
 const MID={S:93,A:85,B:75,C:65,D:55,E:45,F:30,G:10};
-const GOOD=['チャンスに強い','初球から振れる','粘り強い打席','逆方向に打てる','バントが上手い','盗塁が上手い','走塁判断が良い','送球が正確','打球判断が良い','声で引っ張る','ピンチに強い','立ち上がりが良い','けん制が上手い','クイックが速い'],BAD=['三振が多い','変化球に課題','送球が不安定','走塁判断に課題','四球が多い','立ち上がりに課題'];
+const SA=(k,c,t)=>t.trim().split('\n').map(l=>{const[n,d,b]=l.split('|');return{n,d,b,k,c}});
+const SKL=[...SA('f','r',`チャンス|得点圏での打撃の強さ
+対左投手|左投手を相手にしたときの打撃
+盗塁|盗塁の上手さ（スタートと加速）
+走塁|塁を回る速さと上手さ
+送球|送球の正確さ
+キャッチャー|捕手としての投手の引き出し方`),...SA('p','r',`対ピンチ|得点圏に走者がいるときの投球
+対左打者|左打者を相手にしたときの投球
+打たれ強さ|連打や失点のあとも崩れにくいか
+ノビ|ストレートの手元での伸び
+クイック|クイックモーションの速さ
+回復|登板後の疲れの抜けやすさ`),...SA('a','r',`ケガしにくさ|体の丈夫さ`),
+...SA('f','g',`アーチスト|本塁打になる打球を打てる|パワーヒッター
+安打製造機|ヒット性の打球を量産する|アベレージヒッター
+広角砲|どの方向にも長打を打てる|広角打法
+芸術的流し打ち|逆方向へ強く正確に打てる|流し打ち
+引っ張り屋|引っ張った打球が非常に強い|プルヒッター
+高球必打|高めを確実に仕留める|ハイボールヒッター
+低球必打|低めを確実に仕留める|ローボールヒッター
+内角必打|内角を確実に仕留める|インコースヒッター
+外角必打|外角を確実に仕留める|アウトコースヒッター
+勝負師|得点圏で非常に勝負強い|チャンス
+左腕キラー|左投手に非常に強い|対左投手
+メッタ打ち|1本出ると止まらず打ち続ける|固め打ち
+一球入魂|初球を一振りで仕留める|初球○
+エースキラー|相手のエースに非常に強い|対エース○
+火事場の馬鹿力|終盤の負けている場面で力を出す|逆境○
+恐怖の満塁男|満塁で非常に強い|満塁男
+伝説のサヨナラ男|サヨナラの場面で非常に強い|サヨナラ男
+代打の神様|代打で非常に強い|代打○
+切り込み隊長|先頭で出塁して流れを作る|チャンスメーカー
+大番狂わせ|劣勢をひっくり返す一発がある|意外性
+電光石火|盗塁が非常に上手い|盗塁
+高速ベースラン|ベースを回るのが非常に速い|走塁
+ロケットスタート|打ってから一塁までが非常に速い|内野安打○
+トリックスター|塁上で相手バッテリーを大きく揺さぶる|かく乱
+気迫ヘッド|気迫のヘッドスライディングで味方を勢いづける|ヘッドスライディング
+重戦車|本塁への突入が非常に強い|ホーム突入
+魔術師|守備範囲も球際も非常に優れる|守備職人
+高速レーザー|外野からの送球が非常に速く強い|レーザービーム
+ストライク送球|送球が非常に正確|送球
+鉄人|ケガに非常に強い|ケガしにくさ
+精神的支柱|いるだけでチームが落ち着く|ムード○`),
+...SA('p','g',`怪童|ストレートの伸びが非常に良い|ノビ
+怪物球威|打たれても打球が飛ばない|重い球
+ハイスピンジャイロ|手元で大きく伸びるストレート|ジャイロボール
+ドクターK|追い込んでからの三振を取る力が非常に高い|奪三振
+驚異の切れ味|変化球のキレが非常に良い|キレ○
+精密機械|低めへの制球が非常に良い|低め○
+内角無双|内角への投球が非常に強い|内角攻め
+変幻自在|緩急で打者を大きく崩す|緩急○
+強心臓|ピンチで非常に強い|対ピンチ
+左キラー|左打者に非常に強い|対左打者
+不屈の魂|打ち込まれても動じない|打たれ強さ
+主砲キラー|強打者に非常に強い|対強打者○
+本塁打厳禁|本塁打を非常に打たれにくい|逃げ球
+走者釘付|クイックが非常に速く走らせない|クイック
+終盤力|試合後半に大きく調子を上げる|尻上がり
+ギアチェンジ|勝負どころで一段上の球を投げる
+ド根性|疲れても気力で投げ切る|根性○
+鉄腕|調子に左右されず投げられる
+ガソリンタンク|疲れが抜けるのが非常に早い|回復
+勝利の星|投げるとチームが勝つ|勝ち運`),
+...SA('f','b',`アベレージヒッター|ヒット性の打球が出やすい
+パワーヒッター|本塁打性の打球が出やすい
+広角打法|どの方向にも強い打球を打てる
+流し打ち|逆方向への打球が上手い
+プルヒッター|引っ張った打球が強い
+ラインドライブ|低く鋭いライナーを打てる
+ハイボールヒッター|高めに強い
+ローボールヒッター|低めに強い
+インコースヒッター|内角に強い
+アウトコースヒッター|外角に強い
+対変化球○|変化球への対応が良い
+初球○|初球から仕留められる
+粘り打ち|追い込まれてからも粘って打てる
+カット打ち|際どい球をファウルで逃げられる
+固め打ち|1本出ると続けて打てる
+対エース○|相手のエースに強い
+逆境○|終盤の負けている場面に強い
+満塁男|満塁に強い
+サヨナラ男|サヨナラの場面に強い
+代打○|代打で力を出せる
+ダメ押し|リードを広げる場面で打てる
+チャンスメーカー|走者なしの場面で出塁できる
+意外性|劣勢のときに一発がある
+いぶし銀|終盤の大事な場面で渋く打てる
+バント○|送りバントが上手い
+バント職人|バントをほぼ確実に決める
+内野安打○|打ってから一塁までが速い
+ヘッドスライディング|際どい一塁に頭から滑り込む
+かく乱|塁上で相手の投手を揺さぶる
+プレッシャーラン|走者として相手の守備に圧をかける
+ホーム突入|本塁への突入が強い
+守備職人|守備範囲と球際に優れる
+高速チャージ|前の打球への寄りが速い
+レーザービーム|外野からの送球が速く強い
+ホーム死守|本塁のクロスプレーでボールを落とさない
+ムード○|いるとチームの雰囲気が良くなる`),
+...SA('p','b',`重い球|打たれても打球が飛びにくい
+ジャイロボール|手元で伸びるストレート
+奪三振|追い込んでから三振を取れる
+キレ○|変化球のキレが良い
+低め○|低めへの制球が良い
+内角攻め|内角への投球に強い
+クロスファイヤー|対角線への球に角度がある
+緩急○|緩急で打者を崩せる
+逃げ球|本塁打を打たれにくい
+球持ち○|リリースが打者に近い
+リリース○|球種による腕の振りの差がない
+球速安定|球速が落ちにくい
+対強打者○|強打者に強い
+尻上がり|試合後半に調子を上げる
+回またぎ○|リリーフで回をまたいでも落ちない
+緊急登板○|急な登板でも力を出せる
+根性○|疲れても踏ん張れる
+闘志|気迫で押していける
+牽制○|けん制が上手い
+打球反応○|投手への打球処理が良い
+勝ち運|投げると味方が点を取る`),
+...SA('f','x',`三振|三振が多い
+扇風機|空振りが非常に多い
+併殺|併殺打が多い
+エラー|失策が多い
+ムード×|態度や表情がチームの雰囲気を下げる`),
+...SA('p','x',`四球|四球が多い
+一発|本塁打を打たれやすい
+軽い球|打たれると打球が飛びやすい
+シュート回転|ストレートがシュート回転する
+スロースターター|立ち上がりが不安定
+寸前|あと少しの場面で崩れる
+乱調|突然制球を乱す
+短気|打たれると冷静さを失う
+ガラスのハート|失点すると崩れやすい
+ノミの心臓|大事な場面で力を出せない
+負け運|投げると味方が点を取れない`),
+...SA('f','m',`積極打法|早いカウントから打ちにいく
+慎重打法|球をよく見てから打つ
+選球眼|ボール球を見極める
+強振多用|強いスイングを多く使う
+ミート多用|確実に当てるスイングを多く使う
+悪球打ち|ボール球でも打ってしまう
+積極盗塁|盗塁をどんどん狙う
+慎重盗塁|確実なときだけ盗塁する
+積極走塁|次の塁をどんどん狙う
+積極守備|前に出て勝負する守備`),
+...SA('p','m',`速球中心|ストレートを軸に組み立てる
+変化球中心|変化球を軸に組み立てる
+テンポ○|投球のテンポが良い
+力配分|場面に応じて力を加減する
+ポーカーフェイス|打たれても表情を変えない`),
+...SA('a','m',`チームプレイ○|チームのためのプレーを優先できる
+チームプレイ×|個人のプレーに走りやすい
+調子次第|調子の良し悪しの差が大きい`)];
+const SK=Object.fromEntries(SKL.map(x=>[x.n,x])),CN={g:'金特',b:'青特',x:'赤特',m:'緑特'},UP=Object.fromEntries(SKL.filter(x=>x.b).map(x=>[x.b,x.n])),NG=[['重い球','軽い球'],['ムード○','ムード×'],['チームプレイ○','チームプレイ×'],['積極打法','慎重打法'],['積極盗塁','慎重盗塁'],['速球中心','変化球中心'],['強振多用','ミート多用']];
+const OLD={'初球から振れる':'初球○','粘り強い打席':'粘り打ち','逆方向に打てる':'流し打ち','バントが上手い':'バント○','打球判断が良い':'守備職人','声で引っ張る':'ムード○','けん制が上手い':'牽制○','三振が多い':'三振','四球が多い':'四球','立ち上がりに課題':'スロースターター'},OLDR={'チャンスに強い':['チャンス','B'],'盗塁が上手い':['盗塁','B'],'走塁判断が良い':['走塁','B'],'送球が正確':['送球','B'],'ピンチに強い':['対ピンチ','B'],'クイックが速い':['クイック','B'],'送球が不安定':['送球','F'],'走塁判断に課題':['走塁','F']};
+const norm=d=>{d=JSON.parse(JSON.stringify(d||{}));if(d.sk?.length){const k=[];for(const x of d.sk){if(OLDR[x]){const[n,v]=OLDR[x];d.rk={[n]:v,...d.rk}}else k.push(OLD[x]||x)}d.sk=[...new Set(k)]}return d};
+const skOf=(p,k)=>{const d=doc(p),a=[...Object.entries(d.rk||{}).filter(([n,v])=>SK[n]&&v).map(([n,v])=>({...SK[n],v})),...(d.sk||[]).map(n=>SK[n]||{n,k:'a',c:'o',d:''})],o='grbmxo';return a.filter(x=>!k||x.k===k||x.k==='a').sort((x,y)=>o.indexOf(x.c)-o.indexOf(y.c))};
+const chip=x=>`<button class="sk c${x.c}" data-q="${esc(x.n)}">${esc(x.n)}${x.v?`<i class="${'ABC'.includes(x.v)?'up1':x.v==='D'?'':'dn'}">${esc(x.v)}</i>`:''}</button>`;
 const BR=['スライダー','カットボール','カーブ','フォーク','スプリット','チェンジアップ','シンカー','シュート','ツーシーム'];
 const POS=['投手','捕手','一塁手','二塁手','三塁手','遊撃手','左翼手','中堅手','右翼手','内野手','外野手'];
 let META={now:'2026-11-21',prev:'2026-10-21',vald:'2026-11-27',ib:'2026-11-28'};const mon=d=>d?+d.slice(5,7)+'月':'前回',day=d=>d?`${+d.slice(0,4)}年${+d.slice(5,7)}月${+d.slice(8,10)}日`:'記録なし';
@@ -196,14 +358,20 @@ function top(){const p=P.find(p=>p.id===cur),q=pm(p),L=q?PA:AB,t=q?ptot(p):tot(p
  $('who').innerHTML=`${p.num?`<span class="no">${esc(p.num)}</span>`:''}<div><strong>${esc(p.name)}</strong><p class="ps">${p.g}年 ${esc(p.t)}投${esc(p.b)}打 ${posel(p,'id="hpos"')}${sub(p).length?`<span>サブ：${sub(p).map(esc).join('、')}</span>`:''}</p></div><div class="tot">${t==null?`<p>${q?'投手':''}総合は${L.length}能力がそろうと表示（今 ${m}/${L.length}）</p>`:`<p>${q?'投手総合'+(isEst(p)?'<br>（球速は推定）':''):'総合'}</p>${R(t)}<b>${t}</b>`}</div>`;
  $('md').hidden=!pit(p);for(const b of $('md').children)b.setAttribute('aria-pressed',(b.dataset.m==='1')===q);
  $('six').innerHTML=L.map(([k,n])=>{const v=val(p,k);return `<div>${R(v)}<div><h3>${n}</h3><b>${N(v)}</b>${k==='vel'&&isEst(p)?'<span class="up">推定</span>':''}${k==='run'&&p.d?`<span class="up">${mon(META.prev)}比 ${p.d>0?'+':'−'}${Math.abs(p.d)}</span>`:''}</div><small>${q?psrc(p,k):src(p,k)}</small></div>`}).join('');
- $('tags').innerHTML=[...(p.tag||[]),...(d.sk||[])].map(x=>`<span${BAD.includes(x)?' class="ng"':''}>${esc(x)}</span>`).join('');
+ $('tags').innerHTML=skOf(p,q?'p':'f').map(chip).join('');$('tm').textContent=p.tag?.length?'測定：'+p.tag.join('、'):'';$('sd').textContent='';
  $('body').innerHTML=EX.map(([k,n])=>{const v=p.a[k];return `<div class="row"><span>${n}</span>${R(v)}<b>${N(v)}</b>${bar(v)}<small>${src(p,k)}</small></div>`}).join('');
  $('next').innerHTML=(q?['vel','brk'].map(k=>pnxt(p,k)):['pow','run','arm'].map(k=>nxt(p,k))).filter(Boolean).map(x=>`<li>${x}</li>`).join('')||'<li>測定値がそろうと表示します。</li>';
  $('pit').hidden=!q;$('six').hidden=q;if(q)$('pit').innerHTML=pitch(p)}
+let sv=null,sq='',last='';const kn=n=>SK[n]?.n+'：'+SK[n]?.d+(SK[n]?.b?`（${SK[n].b}の上位）`:'');
+function skl(){const p=P.find(p=>p.id===cur),d=doc(p),k=sv??(pm(p)?'p':'f'),hit=x=>(x.k===k||x.k==='a')&&(!sq||x.n.includes(sq)||x.d.includes(sq)),R_=SKL.filter(x=>x.c==='r'&&hit(x)),odd=(d.sk||[]).filter(n=>!SK[n]);
+ $('skb').innerHTML=(R_.length?`<div class="sg"><h4>ランク制（Dが標準。同じランクをもう一度押すと消えます）</h4>${R_.map(x=>`<div class="rkr"><span>${x.n}</span>${'ABCDEFG'.split('').map(g=>`<button class="${'ABC'.includes(g)?'u':g==='D'?'':'d'}" data-r="${x.n},${g}" aria-pressed="${d.rk?.[x.n]===g}" aria-label="${x.n} ${g}">${g}</button>`).join('')}</div>`).join('')}</div>`:'')
+ +['g','b','x','m'].map(c=>{const a=SKL.filter(x=>x.c===c&&hit(x));return a.length?`<div class="sg"><h4>${CN[c]}</h4><div class="chips">${a.map(x=>`<button class="sk c${c}" data-k="${x.n}" aria-pressed="${!!d.sk?.includes(x.n)}">${x.n}</button>`).join('')}</div></div>`:''}).join('')
+ +(odd.length?`<div class="sg"><h4>前の版でつけた特徴</h4><div class="chips">${odd.map(n=>`<button class="sk co" data-k="${esc(n)}" aria-pressed="true">${esc(n)}</button>`).join('')}</div></div>`:'')||'<p class="sub" style="margin-top:12px">当てはまる特殊能力がありません。</p>';
+ $('sdx').textContent=last||'押すと効果が出ます。金特をつけると、元になる青特やランクは外れます。';for(const b of $('skm').children)b.setAttribute('aria-pressed',b.dataset.w===k)}
 function edit(){const p=P.find(p=>p.id===cur),d=doc(p),e=([k,n])=>{const v=d[k]??null;return `<div class="ed"><div><h3>${n}</h3><button class="sq" data-s="${k},-1" aria-label="${n}を1下げる">−</button><b>${N(v)}</b><button class="sq" data-s="${k},1" aria-label="${n}を1上げる">＋</button><button class="sq" data-s="${k},0" aria-label="${n}を未評価に戻す" style="width:auto;padding:0 10px">消す</button></div><div class="gr${v==null?' none':''}">${Object.keys(MID).map(g=>`<button class="r r${g}" data-g="${k},${g}" aria-pressed="${v!=null&&rk(v)===g}" aria-label="${n} ${g}">${g}</button>`).join('')}</div></div>`};
  const F=`<h2 class="eh">野手の評価</h2>`+[AB[0],AB[4],AB[5]].map(e).join(''),Z=`<div class="ed"><h3>サブポジション</h3><p class="sub">守れる位置をいくつでも選べます。投手を選ぶと投手能力が使えます。メインは名前の下で変えます。</p><div class="chips">${POS.filter(x=>x!==pos(p)).map(x=>`<button data-u="${x}" aria-pressed="${sub(p).includes(x)}">${x}</button>`).join('')}</div></div>`,G=(pit(p)?`<h2 class="eh">投手の評価</h2><div class="f"><label>最高球速 km/h<input id="ekmh" type="number" inputmode="numeric" min="60" max="170" value="${esc(d.kmh||'')}" style="width:8em"></label></div><p class="sub" style="margin-top:6px">${p.v.pd!=null&&C.est>0?`空欄の間は、プルダウン${p.v.pd}km/hの${C.est}%で推定します。`:'入力すると球速のランクが出ます。'}</p>`+PI.map(e).join('')+`<div class="ed"><h3>変化球（1〜7、同じ数字をもう一度押すと消えます）</h3>${BR.map(b=>`<div class="f" style="align-items:center;flex-wrap:nowrap;gap:8px;margin-top:6px"><span style="width:7.2em;font-size:14px;flex:none">${b}</span><div class="lv">${[1,2,3,4,5,6,7].map(l=>`<button data-b="${b},${l}" class="${(d.br?.[b]||0)>=l?'on':''}" aria-label="${b} ${l}">${l}</button>`).join('')}</div></div>`).join('')}</div>`:'');
  $('edit').innerHTML=(pm(p)?G+F:F+G)+Z
- +`<div class="ed"><h3>特徴・武器</h3><div class="chips">${GOOD.map(s=>`<button data-k="${s}" aria-pressed="${!!d.sk?.includes(s)}">${s}</button>`).join('')}</div></div><div class="ed"><h3>課題</h3><div class="chips">${BAD.map(s=>`<button data-k="${s}" aria-pressed="${!!d.sk?.includes(s)}">${s}</button>`).join('')}</div></div><div class="ed"><h3><label for="memo">メモ</label></h3><textarea id="memo" maxlength="1000">${esc(d.memo||'')}</textarea></div>`}
+ +`<div class="ed" id="ske"></div><div class="ed"><h3><label for="memo">メモ</label></h3><textarea id="memo" maxlength="1000">${esc(d.memo||'')}</textarea></div>`;$('ske').innerHTML=`<h2 class="eh">特殊能力</h2><div class="chips" id="skm"><button data-w="f">野手</button><button data-w="p">投手</button></div><input id="skf" type="search" placeholder="名前や効果で探す" aria-label="特殊能力を探す" value="${esc(sq)}"><p id="sdx" role="status"></p><div id="skb"></div>`;skl()}
 const say=t=>{$('st').textContent=$('ls').textContent=t};
 const busy={},dirty={};
 async function push(id){if(!db){say('保存できる状態になっていません。この画面を閉じると変更は消えます。');return}
@@ -218,29 +386,34 @@ $('edit').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
  if(s.s){const[k,n]=s.s.split(',');put({[k]:+n?Math.min(99,Math.max(1,(d[k]??50)+ +n)):null})}
  if(s.b){const[b,l]=s.b.split(',');put({br:{...d.br,[b]:d.br?.[b]===+l?0:+l}})}
  if(s.u){const p=P.find(p=>p.id===cur);if(s.u==='投手')put({pit:!pit(p)});else put({sub:sub(p).includes(s.u)?(d.sub||[]).filter(x=>x!==s.u):[...(d.sub||[]),s.u]})}
- if(s.k)put({sk:d.sk?.includes(s.k)?d.sk.filter(x=>x!==s.k):[...(d.sk||[]),s.k]})});
+ if(s.w){sv=s.w;skl()}
+ if(s.k){let a=[...(d.sk||[])],rk={...d.rk};if(a.includes(s.k))a=a.filter(x=>x!==s.k);else{const x=SK[s.k];a=a.filter(y=>y!==x?.b&&y!==UP[s.k]&&!NG.some(g=>g.includes(s.k)&&g.includes(y)));if(x?.b)delete rk[x.b];a.push(s.k)}last=SK[s.k]?kn(s.k):'';putS({sk:a,rk},`[data-k="${s.k}"]`)}
+ if(s.r){const[n,g]=s.r.split(','),rk={...d.rk};let a=d.sk||[];if(rk[n]===g)delete rk[n];else{rk[n]=g;a=a.filter(y=>y!==UP[n])}last=kn(n);putS({sk:a,rk},`[data-r="${s.r}"]`)}});
+const putS=(o,f)=>{put(o,0);skl();$('skb').querySelector(f)?.focus({preventScroll:true})};
+$('edit').addEventListener('input',e=>{if(e.target.id==='skf'){sq=e.target.value.trim();skl()}});
+$('tags').onclick=e=>{const b=e.target.closest('[data-q]');if(b)$('sd').textContent=SK[b.dataset.q]?kn(b.dataset.q):''};
 $('edit').addEventListener('change',e=>{const t=e.target;if(t.id==='ekmh'){const n=+t.value;put({kmh:n>=60&&n<=170?n:null})}});
 $('edit').addEventListener('input',e=>{if(e.target.id==='memo')put({memo:e.target.value},0)});
 const COLS=()=>[...(lm?PA:AB),['tot','総合']],gv=(p,k)=>k==='tot'?(lm?ptot(p):tot(p)):val(p,k),grp=p=>{const x=pos(p)+sub(p).join();return[pit(p)&&'投手',/捕手/.test(x)&&'捕手',/塁手|遊撃|内野/.test(x)&&'内野',/翼|中堅|外野/.test(x)&&'外野']};let pe=false;
-function list(){const COL=COLS();if(!COL.some(x=>x[0]===sort))sort=lm?'vel':'pow';for(const b of $('lmd').children)b.setAttribute('aria-pressed',(b.dataset.m==='1')===lm);
+function list(){const f0=$('fs').value,have=SKL.filter(x=>P.some(p=>skOf(p).some(y=>y.n===x.n)));$('fs').innerHTML='<option value="">全特殊能力</option>'+have.map(x=>`<option${x.n===f0?' selected':''}>${x.n}</option>`).join('');const COL=COLS();if(!COL.some(x=>x[0]===sort))sort=lm?'vel':'pow';for(const b of $('lmd').children)b.setAttribute('aria-pressed',(b.dataset.m==='1')===lm);
 $('lh').innerHTML=`<th scope="col">選手</th>`+COL.map(([k,n])=>`<th scope="col" aria-sort="${sort===k?'descending':'none'}"><button data-o="${k}">${n.replace('コントロール','制球')}</button></th>`).join('');
- const q=$('q').value.replace(/\s/g,''),a=P.filter(p=>(!lm||pit(p))&&p.name.includes(q)&&(!$('fg').value||p.g==$('fg').value)&&(!$('fp').value||grp(p).includes($('fp').value))).sort((x,y)=>(gv(y,sort)??-1)-(gv(x,sort)??-1));
+ const q=$('q').value.replace(/\s/g,''),a=P.filter(p=>(!lm||pit(p))&&p.name.includes(q)&&(!$('fg').value||p.g==$('fg').value)&&(!$('fp').value||grp(p).includes($('fp').value))&&(!$('fs').value||skOf(p).some(x=>x.n===$('fs').value))).sort((x,y)=>(gv(y,sort)??-1)-(gv(x,sort)??-1));
  $('lb').innerHTML=a.map(p=>`<tr><td><button data-p="${esc(p.id)}">${esc(p.name)}<small>${p.g}年${pe?'':' '+esc(lab(p))}</small></button>${pe?posel(p,`data-ps="${esc(p.id)}"`):''}</td>${COL.map(([k])=>{const v=gv(p,k);return `<td>${R(v)}${v==null?'':`<b>${v}</b>`}${k==='vel'&&kmh(p)!=null?`<small>${isEst(p)?'推定':''}${kmh(p)}km/h</small>`:''}</td>`}).join('')}</tr>`).join('')||'<tr><td colspan="8">当てはまる選手がいません。</td></tr>'}
 $('lh').onclick=e=>{const o=e.target.dataset.o;if(o){sort=o;keep();list()}};
-$('lb').onclick=e=>{const b=e.target.closest('[data-p]');if(b){cur=b.dataset.p;cm=lm?true:null;go('card');scrollTo(0,0)}};
+$('lb').onclick=e=>{const b=e.target.closest('[data-p]');if(b){sv=null;last='';cur=b.dataset.p;cm=lm?true:null;go('card');scrollTo(0,0)}};
 $('lb').addEventListener('change',e=>{const i=e.target.dataset.ps;if(i)putP(i,{pos:e.target.value})});
 $('pe').onclick=()=>{pe=!pe;$('pe').setAttribute('aria-pressed',pe);$('pe').textContent=pe?'変更を終える':'ポジションをまとめて変更';$('ls').textContent=pe?'名前の下の欄で選ぶと、そのまま保存されます。':'';list()};
 $('lmd').onclick=e=>{const m=e.target.dataset.m;if(m){lm=m==='1';list()}};
-for(const i of['q','fg','fp'])$(i).addEventListener('input',list);
+for(const i of['q','fg','fp','fs'])$(i).addEventListener('input',list);
 function vs(){for(const b of $('vmd').children)b.setAttribute('aria-pressed',(b.dataset.m==='1')===vm);const O=P.filter(p=>!vm||pit(p));if(O.length<2){$('vr').textContent='投手が2人以上いると比べられます。';return}if(!O.some(p=>p.id===vA))vA=(O.find(p=>p.id!==vB)||O[0]).id;if(!O.some(p=>p.id===vB))vB=O.find(p=>p.id!==vA).id;opts($('va'),vA,O);opts($('vb'),vB,O);
-const a=P.find(p=>p.id===vA),b=P.find(p=>p.id===vB);$('vr').innerHTML=(vm?[...PA,['tot','総合']]:[...AB,...EX]).map(([k,n])=>{const g=p=>k==='tot'?ptot(p):val(p,k),x=g(a),y=g(b),l=x!=null&&y!=null&&x<y?' lose':'',r=x!=null&&y!=null&&y<x?' lose':'';return `<div class="vr">${R(x)}<b class="${l}">${N(x)}</b><div class="bar l${l}"><i style="width:${x||0}%;background:${col[rk(x)]}"></i></div><span class="n">${n.replace('コントロール','制球')}</span><div class="bar${r}"><i style="width:${y||0}%;background:${col[rk(y)]}"></i></div><b class="${r}">${N(y)}</b>${R(y)}</div>`}).join('')+(vm?`<p class="sub" style="margin-top:12px">球速：${[a,b].map(p=>`${esc(p.name)} ${kmh(p)==null?'未入力':(isEst(p)?'推定':'実測')+kmh(p)+'km/h'}`).join('、')}</p>`:'')}
+const a=P.find(p=>p.id===vA),b=P.find(p=>p.id===vB);$('vr').innerHTML=(vm?[...PA,['tot','総合']]:[...AB,...EX]).map(([k,n])=>{const g=p=>k==='tot'?ptot(p):val(p,k),x=g(a),y=g(b),l=x!=null&&y!=null&&x<y?' lose':'',r=x!=null&&y!=null&&y<x?' lose':'';return `<div class="vr">${R(x)}<b class="${l}">${N(x)}</b><div class="bar l${l}"><i style="width:${x||0}%;background:${col[rk(x)]}"></i></div><span class="n">${n.replace('コントロール','制球')}</span><div class="bar${r}"><i style="width:${y||0}%;background:${col[rk(y)]}"></i></div><b class="${r}">${N(y)}</b>${R(y)}</div>`}).join('')+`<h2 style="margin:24px 0 10px">特殊能力</h2><div class="vsh">${[a,b].map(p=>`<div class="tags" style="margin:0;align-content:flex-start">${skOf(p,vm?'p':'f').map(chip).join('')||'<span class="sub">まだありません</span>'}</div>`).join('')}</div>`+(vm?`<p class="sub" style="margin-top:12px">球速：${[a,b].map(p=>`${esc(p.name)} ${kmh(p)==null?'未入力':(isEst(p)?'推定':'実測')+kmh(p)+'km/h'}`).join('、')}</p>`:'')}
 $('vmd').onclick=e=>{const m=e.target.dataset.m;if(m){vm=m==='1';vs()}};
 $('va').onchange=e=>{vA=e.target.value;vs()};$('vb').onchange=e=>{vB=e.target.value;vs()};
 const gl=()=>GL.map((n,i)=>n+'：'+SET.guide[i]).join('\n');
 function go(v){view=v;for(const s of['card','list','vs','rule'])$(s).hidden=s!==v;for(const b of $('nav').children)b.setAttribute('aria-selected',b.dataset.v===v);if(!P.length)return;keep();if(v==='card'){top();edit();$('gl').textContent=gl();$('st').textContent=''}if(v==='list')list();if(v==='vs')vs();if(v==='rule')rule()}
 $('nav').onclick=e=>e.target.dataset.v&&go(e.target.dataset.v);
-$('md').onclick=e=>{const m=e.target.dataset.m;if(m){cm=m==='1';top();edit()}};
-const step=n=>{cm=null;cur=P[(P.findIndex(p=>p.id===cur)+n+P.length)%P.length].id;go('card')};$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('sel').onchange=e=>{cm=null;cur=e.target.value;go('card')};
+$('md').onclick=e=>{const m=e.target.dataset.m;if(m){cm=m==='1';sv=null;top();edit()}};
+const step=n=>{cm=sv=null;last='';cur=P[(P.findIndex(p=>p.id===cur)+n+P.length)%P.length].id;go('card')};$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('sel').onchange=e=>{cm=sv=null;last='';cur=e.target.value;go('card')};
 const inv=(k,g)=>{const i=V.findIndex(v=>v<=g),t=TH[k];return i<0?t[8]-(36-g)/28*.6*(t[0]-t[8]):i?t[i]+(t[i-1]-t[i])*(g-V[i])/(V[i-1]-V[i]):t[0]};
 const dec=k=>P7[k]?0:k==='sp'||k==='tj'?2:1,thOf=(o,k)=>o.th[k]||P7[k]?.slice()||CUT.map(([,g])=>{const m=10**dec(k),x=inv(k,g)*m;return(LOW(k)?Math.floor(x+1e-6):Math.ceil(x-1e-6))/m});
 let dr=cp(SET),it='sp',dirt=false,saving=false;const GL=['S・A','B・C','D','E','F・G'];
@@ -273,8 +446,8 @@ go('card');
  const c=await window.claude?.use?.('db').catch(()=>null);if(!c){warn('評価の保存につながっていません。測定から出した能力は見られます。');return}
  const t=setTimeout(()=>warn('保存済みの評価を読み込めていません。通信を確認してください。'),10000);
  c.collection('ratings').onSnapshot(s=>{if(!s.metadata?.fromCache||s.docs.length){clearTimeout(t);warn(window.KGFOFF?'通信できないため、前回の内容を表示しています。つながったら開き直してください。':'');db=c}
-  let ch=0;for(const x of s.docs)if(!tm[x.id]&&!busy[x.id]&&JSON.stringify(D[x.id])!==JSON.stringify(x.data())){D[x.id]=JSON.parse(JSON.stringify(x.data()));ch=1}
-  if(ch){if(view==='list'&&document.activeElement?.dataset.ps);else if(view!=='card')go(view);else{top();if(document.activeElement?.id!=='memo')edit()}}},()=>{clearTimeout(t);warn('保存済みの評価を読み込めませんでした。')});
+  let ch=0;for(const x of s.docs)if(!tm[x.id]&&!busy[x.id]&&JSON.stringify(D[x.id])!==JSON.stringify(norm(x.data()))){D[x.id]=norm(x.data());ch=1}
+  if(ch){if(view==='list'&&document.activeElement?.dataset.ps);else if(view!=='card')go(view);else{top();if(!['memo','skf'].includes(document.activeElement?.id))edit()}}},()=>{clearTimeout(t);warn('保存済みの評価を読み込めませんでした。')});
  c.doc('settings/main').onSnapshot(x=>{if(!x.exists||saving)return;const o=full(x.data());if(JSON.stringify(o)===JSON.stringify(SET))return;SET=C=o;recalc();if(!dirt)dr=cp(SET);if(view==='rule'){if(!dirt)rule()}else if(view==='card'){top();$('gl').textContent=gl()}else go(view)},()=>warn('保存済みの基準を読み込めませんでした。初期値で計算しています。'))})();
 }
 </script></body></html>
